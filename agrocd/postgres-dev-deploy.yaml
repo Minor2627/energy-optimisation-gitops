@@ -16,7 +16,7 @@ spec:
     repoURL: https://github.com/Minor2627/energy-optimisation-gitops.git
     targetRevision: main
 
-syncPolicy:
-  automated:
-    prune: true
-    selfHeal: true
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
