@@ -1,0 +1,13 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+
+metadata:
+  name: generator-ops-db
+
+spec:
+  selector:
+    matchLabels:
+      cnpg.io/cluster: generator-ops-db
+
+  podMetricsEndpoints:
+  - port: metrics
