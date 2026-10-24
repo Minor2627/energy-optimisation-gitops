@@ -11,6 +11,8 @@ spec:
   enablePDB: false
   primaryUpdateStrategy: unsupervised
 
+  plugins: []
+
   storage:
     size: 1Gi
     storageClass: berry-storage-block
