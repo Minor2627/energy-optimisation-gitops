@@ -5,3 +5,14 @@ namespace: group12-slowmill-dev
 
 resources:
   - ../../base
+
+patches:
+  - target:
+      group: postgresql.cnpg.io
+      version: v1
+      kind: Cluster
+      name: generator-ops-db
+    patch: |-
+      - op: replace
+        path: /spec/plugins/0/enabled
+        value: false

@@ -12,7 +12,7 @@ spec:
   primaryUpdateStrategy: unsupervised
 
   plugins:	
-    - enabled: false
+    - enabled: true
       isWALArchiver: true
       name: barman-cloud.cloudnative-pg.io
       parameters:
