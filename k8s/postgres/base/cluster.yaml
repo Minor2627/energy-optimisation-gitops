@@ -11,20 +11,11 @@ spec:
   enablePDB: false
   primaryUpdateStrategy: unsupervised
 
-  plugins:	
-    - enabled: true
-      isWALArchiver: true
-      name: barman-cloud.cloudnative-pg.io
-      parameters:
-        barmanObjectName: generator-ops-db-backup
-
   storage:
     size: 1Gi
-    storageClass: berry-storage-block
 
   walStorage:
     size: 1Gi
-    storageClass: berry-storage-block
 
   resources:
     requests:

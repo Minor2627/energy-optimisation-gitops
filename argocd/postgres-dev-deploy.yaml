@@ -12,7 +12,7 @@ spec:
   project: default
 
   source:
-    path: k8s/postgres/overlays/dev
+    path: k8s/postgres/overlays/inholland-okd/dev
     repoURL: https://github.com/Minor2627/energy-optimisation-gitops.git
     targetRevision: main
 
