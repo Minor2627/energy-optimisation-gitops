@@ -15,10 +15,6 @@ Example: Deploy postgres to Group 12's ArgoCD instance:
 oc apply -n group12-slowmill-argocd -f argocd/postgres-dev-deploy.yaml
 ```
 
-This repository contains a `flake.nix` file with a development shell that
-provides a pinned version of the Openshift CLI. It can be used with `nix
-develop -c $SHELL`.
-
 ## Useful links
 
 - <https://inholland-minor.openshift.eu/topology/ns/group12-slowmill-dev>
