@@ -7,6 +7,8 @@ resources:
   - ../../../base
   # GHCR pull credentials (SealedSecret). See docs/runbooks/ghcr-pull-secret.md.
   - ../../../../shared/ghcr-pull
+  # External access (dev only).
+  - route.yaml
 
 images:
   - name: ghcr.io/minor2627/go-eda-template
