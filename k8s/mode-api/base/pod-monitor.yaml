@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+
+metadata:
+  name: mode-api
+
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mode-api
+
+  podMetricsEndpoints:
+    - port: http
+      path: /metrics
