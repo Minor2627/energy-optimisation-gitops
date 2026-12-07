@@ -9,7 +9,7 @@ spec:
     server: https://kubernetes.default.svc
     namespace: group12-slowmill-dev
 
-  project: default
+  project: paas-group12-slowmill
 
   source:
     path: k8s/postgres/overlays/inholland-okd/dev
