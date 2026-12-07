@@ -11,7 +11,7 @@ resources:
   - route.yaml
 
 images:
-  - name: ghcr.io/Minor2627/eeo-monorepo
+  - name: ghcr.io/minor2627/eeo-monorepo
     newTag: ca3a1fe2bbd6d3a1526af41e7a9c94b4ab4b3f67
 
 # The GHCR package is private, so pods pull with the `ghcr-pull` secret.
