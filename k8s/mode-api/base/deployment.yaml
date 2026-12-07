@@ -12,7 +12,7 @@ spec:
       containers:
         - name: mode-api
           # The tag is pinned per overlay via the kustomize `images` field.
-          image: ghcr.io/minor2627/go-eda-template
+          image: ghcr.io/Minor2627/eeo-monorepo
 
           ports:
             - name: http

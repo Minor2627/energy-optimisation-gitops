@@ -4,7 +4,7 @@ kind: Kustomization
 labels:
   - pairs:
       app.kubernetes.io/name: mode-api
-      app.kubernetes.io/part-of: go-eda-template
+      app.kubernetes.io/part-of: eeo-monorepo
     includeSelectors: true
 
 resources:

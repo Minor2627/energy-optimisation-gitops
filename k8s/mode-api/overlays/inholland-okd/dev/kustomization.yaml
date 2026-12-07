@@ -11,8 +11,8 @@ resources:
   - route.yaml
 
 images:
-  - name: ghcr.io/minor2627/go-eda-template
-    newTag: 5985639e16d521bbe21a19dfbf41c78336b5e796
+  - name: ghcr.io/Minor2627/eeo-monorepo
+    newTag: ca3a1fe2bbd6d3a1526af41e7a9c94b4ab4b3f67
 
 # The GHCR package is private, so pods pull with the `ghcr-pull` secret.
 patches:

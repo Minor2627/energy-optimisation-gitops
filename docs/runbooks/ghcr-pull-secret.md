@@ -135,7 +135,7 @@ For this step, ensure you are logged in as a user with access to the target
 repository.
 
 1. Visit the access page of your GitHub repository. Eg.
-   <https://github.com/Minor2627/go-eda-template/settings/access>
+   <https://github.com/Minor2627/eeo-monorepo/settings/access>
 2. Click on "Add people" and search for `slowmill-bot`, then select it.
 3. Select "Read" when asked to choose a role.
 4. Click on "Add selection" to confirm the role.
