@@ -12,7 +12,7 @@ resources:
 
 images:
   - name: ghcr.io/minor2627/eeo-monorepo
-    newTag: ca3a1fe2bbd6d3a1526af41e7a9c94b4ab4b3f67
+    newTag: fe67b3e6a768cbb995b275814d05e330207f8677
 
 # The GHCR package is private, so pods pull with the `ghcr-pull` secret.
 patches:
