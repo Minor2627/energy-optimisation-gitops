@@ -12,7 +12,7 @@ resources:
 
 images:
   - name: ghcr.io/minor2627/eeo-mode-api
-    newTag: 6c39c10d862b0814cf7a80b85e2c91266855ce53
+    newTag: 8bcb854c174c8b04d39c41d12511355fb433c6f2
 
 # The GHCR package is private, so pods pull with the `ghcr-pull` secret.
 patches:
@@ -26,3 +26,29 @@ patches:
         path: /spec/template/spec/imagePullSecrets
         value:
           - name: ghcr-pull
+
+  # Trust the in-cluster devtoken instead of Entra ID until the app
+  # registration exists (ADR-0008 in the architecture repository). Remove this
+  # to fall back to the base settings.
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: mode-api
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: mode-api
+      spec:
+        template:
+          spec:
+            containers:
+              - name: mode-api
+                env:
+                  - name: AUTH_JWKS_URL
+                    value: http://devtoken:9999/keys
+                  - name: AUTH_ISSUER
+                    value: http://devtoken:9999
+                  - name: AUTH_AUDIENCE
+                    value: mode-api

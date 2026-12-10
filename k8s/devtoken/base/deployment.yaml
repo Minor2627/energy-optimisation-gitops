@@ -1,0 +1,64 @@
+# Stand-in for Entra ID until the app registrations exist. It mints tokens
+# with any role, so it has no Route and the NetworkPolicy only lets the APIs
+# fetch its public keys. Get a token through a port-forward:
+#
+#   oc port-forward -n group12-slowmill-dev svc/devtoken 9999:9999
+#   curl 'localhost:9999/token?roles=Mode.Read,Mode.Write'
+#
+# See ADR-0008 in the architecture repository.
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: devtoken
+
+spec:
+  # The signing key lives in memory: more replicas would each have their own.
+  replicas: 1
+
+  template:
+    spec:
+      containers:
+        - name: devtoken
+          # The tag is pinned per overlay via the kustomize `images` field.
+          image: ghcr.io/minor2627/eeo-devtoken
+
+          # The issuer is the in-cluster address, so the iss claim matches
+          # what the APIs are configured with, however the token was fetched.
+          args:
+            - -addr=0.0.0.0:9999
+            - -iss=http://devtoken:9999
+            - -aud=mode-api
+
+          ports:
+            - name: http
+              containerPort: 9999
+              protocol: TCP
+
+          livenessProbe:
+            httpGet:
+              path: /keys
+              port: http
+            periodSeconds: 10
+
+          readinessProbe:
+            httpGet:
+              path: /keys
+              port: http
+            periodSeconds: 5
+
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 200m
+              memory: 64Mi
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ['ALL']
+            seccompProfile:
+              type: RuntimeDefault

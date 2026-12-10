@@ -1,0 +1,28 @@
+# Only the APIs that verify tokens may connect, to fetch the public keys. The
+# policy cannot tell /keys from /token, so anything allowed here can also mint
+# tokens: keep the list to services that trust devtoken anyway.
+#
+# oc port-forward does not go through the pod network, so it still works.
+#
+# This lives outside the base on purpose: the base's label transformer would
+# rewrite the `from` selector below to devtoken's own labels.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+
+metadata:
+  name: devtoken
+
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: devtoken
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: mode-api
+      ports:
+        - port: http
+          protocol: TCP
