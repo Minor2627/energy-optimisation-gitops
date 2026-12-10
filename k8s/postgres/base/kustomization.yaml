@@ -3,4 +3,5 @@ kind: Kustomization
 
 resources:
   - cluster.yaml
+  - database-mode-api.yaml
   - pod-monitor.yaml

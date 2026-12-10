@@ -1,0 +1,15 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+
+# The mode API's database. The mode API creates its own tables in it with tern
+# migrations on startup; CloudNativePG only creates the database itself.
+metadata:
+  name: generator-ops-db-mode-api
+
+spec:
+  name: mode_api_db
+  # The `app` user that CloudNativePG creates at bootstrap. Its credentials are
+  # in the `generator-ops-db-app` secret.
+  owner: app
+  cluster:
+    name: generator-ops-db
