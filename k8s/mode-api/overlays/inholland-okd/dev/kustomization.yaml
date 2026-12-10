@@ -12,7 +12,7 @@ resources:
 
 images:
   - name: ghcr.io/minor2627/eeo-mode-api
-    newTag: 2670ec227fc1ced25e50cd56cbcccb064e498856
+    newTag: 6c39c10d862b0814cf7a80b85e2c91266855ce53
 
 # The GHCR package is private, so pods pull with the `ghcr-pull` secret.
 patches:
