@@ -16,12 +16,9 @@ resources:
   # External access during development
   - mode-api-route.yaml
 
-images:
-  # Set to the eeo-monorepo commit whose CI build pushed the image.
-  - name: ghcr.io/minor2627/eeo-mode-api
-    newTag: 8bcb854c174c8b04d39c41d12511355fb433c6f2
-  - name: ghcr.io/minor2627/eeo-devtoken
-    newTag: 8bcb854c174c8b04d39c41d12511355fb433c6f2
+components:
+  - images/mode-api
+  - images/devtoken
 
 patches:
   - path: patches/postgres-cluster.yaml

@@ -1,0 +1,6 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+images:
+  - name: ghcr.io/minor2627/eeo-mode-api
+    newTag: 8bcb854c174c8b04d39c41d12511355fb433c6f2
