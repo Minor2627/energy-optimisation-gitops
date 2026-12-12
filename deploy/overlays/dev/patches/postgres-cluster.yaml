@@ -1,0 +1,16 @@
+# Cluster specific storage. Backups through the barman-cloud plugin are
+# configured but disabled for now.
+- op: add
+  path: /spec/plugins
+  value:
+    - enabled: false
+      isWALArchiver: true
+      name: barman-cloud.cloudnative-pg.io
+      parameters:
+        barmanObjectName: generator-ops-db-backup
+- op: add
+  path: /spec/storage/storageClass
+  value: berry-storage-block
+- op: add
+  path: /spec/walStorage/storageClass
+  value: berry-storage-block

@@ -7,10 +7,10 @@ The credentials for pulling images from a private ghcr.io registry are stored
 in the Kubernetes secret `ghcr-pull`, in each namespace that needs them.
 
 The secret is committed to this repository **encrypted**, as a cluster-wide
-`SealedSecret` in `k8s/shared/ghcr-pull/ghcr-pull.sealedsecret.yaml`. Argo CD
-applies it, and the Sealed Secrets controller in the cluster decrypts it into
-a normal `ghcr-pull` secret. Only that controller can decrypt it, so the file
-is safe to commit. Deployments refer to the secret by its name.
+`SealedSecret` in `deploy/shared/ghcr-pull/ghcr-pull.sealedsecret.yaml`.
+Argo CD applies it, and the Sealed Secrets controller in the cluster decrypts
+it into a normal `ghcr-pull` secret. Only that controller can decrypt it, so
+the file is safe to commit. Deployments refer to the secret by its name.
 
 > **The token expires.** Check the current expiry date:
 >
@@ -119,7 +119,7 @@ Skip this step if you just want to deploy containers from a new repository.
 4. Change the "password" field to store the correct token.
 5. Click on the "seal" button.
 6. Copy the output (a `kind: SealedSecret` document) and save it as
-   `k8s/shared/ghcr-pull/ghcr-pull.sealedsecret.yaml`, replacing the old
+   `deploy/shared/ghcr-pull/ghcr-pull.sealedsecret.yaml`, replacing the old
    contents. Never save the unsealed text from step 2 to a file.
 7. Commit and push. Argo CD applies it, and the controller decrypts it into
    the `ghcr-pull` secret in each namespace that uses it.
@@ -139,11 +139,11 @@ repository.
 2. Click on "Add people" and search for `slowmill-bot`, then select it.
 3. Select "Read" when asked to choose a role.
 4. Click on "Add selection" to confirm the role.
-5. Check that the package inherits access from the repository: on the
-   package page, open "Package settings" and make sure "Inherit access from
-   source repository" is enabled. If it is not, add `slowmill-bot` with the
-   "Read" role under "Manage access" there instead. Otherwise pulls fail with
-   a 403 error.
+5. Check that the package inherits access from the repository: on the package
+   page, open "Package settings" and make sure "Inherit access from source
+   repository" is enabled. If it is not, add `slowmill-bot` with the "Read"
+   role under "Manage access" there instead. Otherwise pulls fail with a 403
+   error.
 
 ## 4. Using the secret in a deployment
 
@@ -152,7 +152,7 @@ point the pods at it:
 
 ```yaml
 resources:
-  - ../../../../shared/ghcr-pull   # adjust the relative path to your overlay
+  - ../../shared/ghcr-pull   # adjust the relative path to your overlay
 
 patches:
   - target:
@@ -167,5 +167,4 @@ patches:
           - name: ghcr-pull
 ```
 
-See `k8s/mode-api/overlays/inholland-okd/dev/kustomization.yaml` for a working
-example.
+See `deploy/overlays/dev/kustomization.yaml` for a working example.
