@@ -2,19 +2,20 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 
 metadata:
-  name: 'mode-api-dev-deploy'
+  name: group12-slowmill-dev
+  namespace: group12-slowmill-argocd
 
 spec:
+  project: paas-group12-slowmill
+
   destination:
     server: https://kubernetes.default.svc
     namespace: group12-slowmill-dev
 
-  project: paas-group12-slowmill
-
   source:
-    path: k8s/mode-api/overlays/inholland-okd/dev
     repoURL: https://github.com/Minor2627/energy-optimisation-gitops.git
     targetRevision: main
+    path: deploy/overlays/dev
 
   syncPolicy:
     automated:

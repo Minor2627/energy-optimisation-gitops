@@ -1,0 +1,19 @@
+# Trust the in-cluster devtoken instead of Entra ID until the app registration
+# exists (ADR-0008 in the architecture repository). Remove this patch from the
+# kustomization to fall back to the base settings.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mode-api
+spec:
+  template:
+    spec:
+      containers:
+        - name: mode-api
+          env:
+            - name: AUTH_JWKS_URL
+              value: http://devtoken:9999/keys
+            - name: AUTH_ISSUER
+              value: http://devtoken:9999
+            - name: AUTH_AUDIENCE
+              value: mode-api

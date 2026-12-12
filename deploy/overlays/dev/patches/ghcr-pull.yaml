@@ -1,0 +1,6 @@
+# The GHCR packages are private, so pods pull with the `ghcr-pull` secret.
+# See docs/runbooks/ghcr-pull-secret.md.
+- op: add
+  path: /spec/template/spec/imagePullSecrets
+  value:
+    - name: ghcr-pull
