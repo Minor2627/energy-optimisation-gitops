@@ -1,0 +1,43 @@
+name: validate manifests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  kubeconform:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Install kubeconform
+        run: |
+          curl -sSLf -o kubeconform.tar.gz https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz
+          echo "9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883  kubeconform.tar.gz" | sha256sum -c -
+          tar xzf kubeconform.tar.gz kubeconform
+          sudo mv kubeconform /usr/local/bin/
+
+      # Builds every overlay and the root kustomization (what paas-bootstrap
+      # applies), and validates the output against the Kubernetes schemas of
+      # the cluster's version (OKD 4.22 = Kubernetes 1.35) plus the CRD
+      # catalog for CloudNativePG, SealedSecret, PodMonitor and Argo CD.
+      #
+      # The catalog has no schema for OpenShift's Route, so Routes are skipped.
+      - name: Validate every overlay and the root
+        run: |
+          set -uo pipefail
+          CAT='https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json'
+          rc=0
+          for d in deploy/overlays/* .; do
+            echo "== $d"
+            kustomize build "$d" | kubeconform -strict -summary \
+              -kubernetes-version 1.35.0 \
+              -skip Route \
+              -schema-location default -schema-location "$CAT" - || rc=1
+          done
+          exit $rc
