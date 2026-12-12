@@ -3,4 +3,4 @@ kind: Component
 
 images:
   - name: ghcr.io/minor2627/eeo-devtoken
-    newTag: 8bcb854c174c8b04d39c41d12511355fb433c6f2
+    newTag: 38929ca529d295c674f1f39d9a7ef9e39462c835
