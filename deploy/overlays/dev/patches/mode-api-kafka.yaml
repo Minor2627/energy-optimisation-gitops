@@ -1,0 +1,15 @@
+# The shared Kafka cluster `event-bus` of the data layer, in another namespace
+# (data-layer-gitops, k8s/kafka). Plain listener, no authentication: this
+# namespace is listed in the listener's networkPolicyPeers there.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mode-api
+spec:
+  template:
+    spec:
+      containers:
+        - name: mode-api
+          env:
+            - name: KAFKA_BROKERS
+              value: event-bus-kafka-bootstrap.group7-slowmill-dev.svc:9092

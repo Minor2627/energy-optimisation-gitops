@@ -36,3 +36,5 @@ patches:
       name: mode-api|devtoken
 
   - path: patches/mode-api-devtoken-auth.yaml
+
+  - path: patches/mode-api-kafka.yaml
