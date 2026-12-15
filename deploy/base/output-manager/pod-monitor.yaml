@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+
+metadata:
+  name: output-manager
+
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: output-manager
+
+  podMetricsEndpoints:
+    - port: http
+      path: /metrics

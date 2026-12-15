@@ -6,6 +6,7 @@ namespace: group12-slowmill-dev
 resources:
   - ../../base/postgres
   - ../../base/mode-api
+  - ../../base/output-manager
   # Stand-in for Entra ID (ADR-0008). Dev only!!
   - ../../base/devtoken
   # Only mode-api may reach devtoken. Kept out of the devtoken base on purpose,
@@ -18,6 +19,7 @@ resources:
 
 components:
   - images/mode-api
+  - images/output-manager
   - images/devtoken
 
 patches:
@@ -33,8 +35,10 @@ patches:
       group: apps
       version: v1
       kind: Deployment
-      name: mode-api|devtoken
+      name: mode-api|output-manager|devtoken
 
   - path: patches/mode-api-devtoken-auth.yaml
 
   - path: patches/mode-api-kafka.yaml
+
+  - path: patches/output-manager-kafka.yaml

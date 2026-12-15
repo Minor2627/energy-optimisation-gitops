@@ -1,0 +1,6 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+images:
+  - name: ghcr.io/minor2627/eeo-output-manager
+    newTag: 80b64d1f1cdb826b0e597d19b337bae86f9210c3

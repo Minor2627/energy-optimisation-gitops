@@ -1,0 +1,14 @@
+# The shared Kafka cluster `event-bus` of the data layer, as in
+# mode-api-kafka.yaml.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: output-manager
+spec:
+  template:
+    spec:
+      containers:
+        - name: output-manager
+          env:
+            - name: KAFKA_BROKERS
+              value: event-bus-kafka-bootstrap.group7-slowmill-dev.svc:9092
