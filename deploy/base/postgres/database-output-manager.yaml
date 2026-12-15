@@ -1,0 +1,15 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+
+# The output manager's database. The output manager creates its own tables in
+# it with tern migrations on startup; CloudNativePG only creates the database.
+metadata:
+  name: generator-ops-db-output-manager
+
+spec:
+  name: output_manager_db
+  # The `app` user that CloudNativePG creates at bootstrap. Its credentials are
+  # in the `generator-ops-db-app` secret.
+  owner: app
+  cluster:
+    name: generator-ops-db
