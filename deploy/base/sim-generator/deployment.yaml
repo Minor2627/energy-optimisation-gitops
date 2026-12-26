@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: sim-generator
+
+spec:
+  # The simulated state is in memory, so never more than one.
+  replicas: 1
+
+  template:
+    spec:
+      containers:
+        - name: sim-generator
+          # The tag is pinned per overlay via the kustomize `images` field.
+          image: ghcr.io/minor2627/eeo-sim-generator
+
+          ports:
+            - name: http
+              containerPort: 1236
+              protocol: TCP
+
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ['ALL']
+            seccompProfile:
+              type: RuntimeDefault
