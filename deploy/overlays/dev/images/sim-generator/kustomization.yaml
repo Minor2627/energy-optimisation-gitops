@@ -3,4 +3,4 @@ kind: Component
 
 images:
   - name: ghcr.io/minor2627/eeo-sim-generator
-    newTag: 6f9447c8801c1d682470f2adb920e392d7652f54
+    newTag: d78198950d3b1a7f161acf0fd5c0ade9d7ced801
