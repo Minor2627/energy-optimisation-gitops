@@ -3,4 +3,4 @@ kind: Component
 
 images:
   - name: ghcr.io/minor2627/eeo-mode-api
-    newTag: 08c1b6840d1b6726ca6db503d938d1dd9b75a60d
+    newTag: 3006a65b08d325a6c17eed56df830fb97b86d5b2
