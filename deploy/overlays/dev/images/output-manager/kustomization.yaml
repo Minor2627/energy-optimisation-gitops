@@ -3,4 +3,4 @@ kind: Component
 
 images:
   - name: ghcr.io/minor2627/eeo-output-manager
-    newTag: 3006a65b08d325a6c17eed56df830fb97b86d5b2
+    newTag: 99d513050191544c131f35fb57a88a11f6b76198
